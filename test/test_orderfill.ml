@@ -860,8 +860,23 @@ let fixtures () =
               (Yojson.Safe.to_string at))
         checks
 
+(* Some build sandboxes (opam's on macOS) forbid even a local socket. The tests that need the
+   stand-in server are skipped there, and say so, instead of failing. *)
+let sockets_allowed =
+  lazy
+    (try
+       Eio_main.run @@ fun env ->
+       Eio.Switch.run @@ fun sw ->
+       ignore
+         (Eio.Net.listen ~sw ~backlog:1 (Eio.Stdenv.net env) (`Tcp (Eio.Net.Ipaddr.V4.loopback, 0)));
+       true
+     with Eio.Io (Eio.Fs.E (Eio.Fs.Permission_denied _), _) -> false)
+
 let () =
-  let t name f = Alcotest.test_case name `Quick (run f) in
+  let t name f =
+    Alcotest.test_case name `Quick (fun () ->
+        if Lazy.force sockets_allowed then run f () else Alcotest.skip ())
+  in
   let p name f = Alcotest.test_case name `Quick f in
   Alcotest.run "orderfill"
     [

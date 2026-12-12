@@ -44,4 +44,7 @@
    (>= v0.16))
   digestif
   base64
-  (alcotest :with-test)))
+  (alcotest
+   (and
+    :with-test
+    (>= 1.7.0)))))

@@ -24,7 +24,7 @@ depends: [
   "ppx_yojson_conv" {>= "v0.16"}
   "digestif"
   "base64"
-  "alcotest" {with-test}
+  "alcotest" {with-test & >= "1.7.0"}
   "odoc" {with-doc}
 ]
 build: [
