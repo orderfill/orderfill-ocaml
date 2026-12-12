@@ -1,0 +1,16 @@
+(library
+ (name standin)
+ (modules standin)
+ (libraries orderfill eio yojson))
+
+(test
+ (name test_orderfill)
+ (modules test_orderfill)
+ (libraries orderfill standin eio_main yojson alcotest))
+
+; How much time the SDK itself adds to a call: dune exec test/bench.exe
+
+(executable
+ (name bench)
+ (modules bench)
+ (libraries orderfill standin eio_main yojson unix))

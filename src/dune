@@ -1,0 +1,17 @@
+(library
+ (name orderfill)
+ (public_name orderfill)
+ (libraries
+  eio
+  eio.unix
+  tls-eio
+  ca-certs
+  mirage-crypto-rng
+  mirage-crypto-rng.unix
+  yojson
+  ppx_yojson_conv_lib
+  digestif
+  base64
+  domain-name)
+ (preprocess
+  (pps ppx_yojson_conv)))

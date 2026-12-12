@@ -1,0 +1,3 @@
+(executables
+ (names first_order watch_gold close_the_losers every_symbol)
+ (libraries orderfill eio_main))
